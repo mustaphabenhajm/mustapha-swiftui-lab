@@ -11,29 +11,33 @@ import UIKit
 struct ContentView: View {
     @State private var ownerName = ""
     @State private var dateString = ""
+    @State private var showSignInView = false
     
     var backgroundColor: Color {
-        #if canImport(UIKit)
         return Color(UIColor.systemBackground)
-        #elseif canImport(AppKit)
-        return Color(NSColor.windowBackgroundColor)
-        #else
-        return Color.white
-        #endif
     }
     
     var body: some View {
-        VStack(spacing: 20) {
-            Text("Hello \(ownerName.isEmpty ? "there" : ownerName)")
-                .font(.largeTitle)
-                .fontWeight(.bold)
-                .padding()
-            another_view
-        }
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(backgroundColor)
-        .onAppear {
-            ownerName = getDeviceOwnerName()
+        NavigationView {
+            VStack(spacing: 20) {
+                Text("Hello \(ownerName.isEmpty ? "there" : ownerName)")
+                    .font(.largeTitle)
+                    .fontWeight(.bold)
+                    .padding()
+                another_view
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .background(backgroundColor)
+            .onAppear {
+                ownerName = getDeviceOwnerName()
+            }
+            .background(
+                NavigationLink(
+                    destination: SignInView(signInTime: dateString),
+                    isActive: $showSignInView
+                ) { EmptyView() }
+                .hidden()
+            )
         }
     }
     
@@ -60,14 +64,6 @@ struct ContentView: View {
                 .shadow(color: .black.opacity(0.2), radius: 8, y: 4)
             }
             .padding(.horizontal)
-            Text("You signed in at:")
-                .font(.subheadline)
-                .foregroundColor(.gray)
-            if !dateString.isEmpty {
-                Text(dateString)
-                    .font(.headline)
-                    .foregroundColor(.black)
-            }
         }
     }
     func getDeviceOwnerName() -> String {
@@ -79,6 +75,7 @@ struct ContentView: View {
         formatter.dateStyle = .medium
         formatter.timeStyle = .medium
         dateString = formatter.string(from: Date())
+        showSignInView = true
     }
 }
 
