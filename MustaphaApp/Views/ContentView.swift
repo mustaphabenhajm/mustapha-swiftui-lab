@@ -12,11 +12,11 @@ struct ContentView: View {
     @State private var ownerName = ""
     @State private var dateString = ""
     @State private var showSignInView = false
-    
+
     var backgroundColor: Color {
         return Color(UIColor.systemBackground)
     }
-    
+
     var body: some View {
         NavigationView {
             VStack(spacing: 20) {
@@ -24,7 +24,7 @@ struct ContentView: View {
                     .font(.largeTitle)
                     .fontWeight(.bold)
                     .padding()
-                another_view
+                anotherView
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .background(backgroundColor)
@@ -36,12 +36,12 @@ struct ContentView: View {
                     destination: SignInView(signInTime: dateString),
                     isActive: $showSignInView
                 ) { EmptyView() }
-                .hidden()
+                    .hidden()
             )
         }
     }
-    
-    var another_view : some View {
+
+    var anotherView: some View {
         VStack(spacing: 20) {
             Button(action: signIn) {
                 HStack(spacing: 10) {
@@ -66,11 +66,13 @@ struct ContentView: View {
             .padding(.horizontal)
         }
     }
+
     func getDeviceOwnerName() -> String {
-        let user_name = UIDevice.current.name
-        return user_name
+        let userName = UIDevice.current.name
+        return userName
     }
-    func signIn(){
+
+    func signIn() {
         let formatter = DateFormatter()
         formatter.dateStyle = .medium
         formatter.timeStyle = .medium
